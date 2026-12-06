@@ -14,7 +14,7 @@ body{background:var(--bg);color:var(--fg);font-family:ui-rounded,system-ui,-appl
 .chip span{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:9px;opacity:.8}
 .chip.on{border-color:var(--c);transform:scale(1.04);box-shadow:0 2px 8px #0004}
 .chip.out{opacity:.3;text-decoration:line-through}
-#bd{display:grid;grid-template:repeat(11,1fr)/repeat(11,1fr);aspect-ratio:1;width:100%;background:var(--line);border:2px solid var(--line);border-radius:10px;overflow:hidden}
+#bd{display:grid;grid-template:repeat(11,1fr)/repeat(11,1fr);aspect-ratio:1;width:100%;background:var(--line);border:2px solid var(--line);overflow:hidden;transform-origin:0 0;transition:transform .28s ease-out;will-change:transform}
 .c{position:relative;background:var(--cell);border:.5px solid var(--line);display:flex;flex-direction:column;align-items:center;overflow:hidden;text-align:center;min-width:0;min-height:0}
 .band{width:100%;height:24%;display:flex;justify-content:center;align-items:center;gap:1px}
 .e{font-size:12px;line-height:1.1;margin-top:1px}
@@ -37,7 +37,7 @@ body{background:var(--bg);color:var(--fg);font-family:ui-rounded,system-ui,-appl
 .turn{font-weight:800;font-size:14px}
 .lg{font-size:11px;opacity:.85;line-height:1.3;min-height:56px;width:100%}
 .lg div:first-child{font-weight:800;opacity:1}
-#bar{display:flex;gap:6px}
+.bar{display:flex;gap:6px}
 button{font:inherit;font-weight:800;font-size:15px;padding:13px 6px;border:0;border-radius:14px;background:var(--card);color:var(--fg);flex:1;box-shadow:0 2px 0 var(--line)}
 button.pri{background:#fcd116;color:#1d1a14}
 button:disabled{opacity:.35}
@@ -70,7 +70,6 @@ textarea{width:100%;max-width:340px;height:90px;font-size:12px;border-radius:12p
 .bkb{display:flex;gap:8px}.bb{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:6px 10px;font-weight:800;font-size:14px}
 #nb{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;background:#e53935;color:#fff;text-align:center;font-weight:800;font-size:13px;padding:6px;z-index:40;display:none}
 #vp{position:relative;width:100%;aspect-ratio:1;overflow:hidden;border-radius:10px}
-#bd{transform-origin:0 0;transition:transform .28s ease-out;will-change:transform;border-radius:0}
 #cam,#cm{position:absolute;background:#000b;color:#fff;font-weight:800;border-radius:14px;z-index:5;pointer-events:none;opacity:0;transition:opacity .25s;text-align:center}
 #cam{left:50%;top:8px;transform:translateX(-50%);font-size:13px;padding:5px 12px;white-space:nowrap}
 #cm{left:6px;right:6px;bottom:6px;font-size:12px;padding:5px 10px}
@@ -78,14 +77,14 @@ textarea{width:100%;max-width:340px;height:90px;font-size:12px;border-radius:12p
 #tb{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);left:50%;transform:translateX(-50%);background:var(--card);border:2px solid var(--line);border-radius:16px;padding:8px 14px;font-weight:800;font-size:14px;z-index:45;box-shadow:0 4px 14px #0005;max-width:92vw;display:none;text-align:center}
 table.sm{width:100%;border-collapse:collapse;font-size:12px;margin-top:10px}table.sm td,table.sm th{padding:5px 3px;text-align:center;border-bottom:1px solid var(--line)}table.sm td:nth-child(2){text-align:left}
 #ctl,#tvp{display:none}
-#bar.ctlonly{display:none}
-body.ctl #vpw,body.ctl #pl{display:none}body.ctl #ctl{display:block}body.ctl #bar.ctlonly{display:flex}body.ctl #bz{display:none}
+.bar.ctlonly{display:none}
+body.ctl #vpw,body.ctl #pl{display:none}body.ctl #ctl{display:block}body.ctl .bar.ctlonly{display:flex}body.ctl #bz{display:none}
 .cm1{display:flex;gap:14px;align-items:center;background:var(--card);border-radius:16px;border-left:8px solid var(--c);padding:12px}.cme{font-size:48px;line-height:1}.cmo{font-size:34px;font-weight:900}
 .cst{margin-top:8px;text-align:center;font-weight:800;font-size:18px;padding:10px;border-radius:12px;background:var(--mid)}.cst.my{background:#fcd116;color:#1d1a14;font-size:22px}
 .cdc{font-size:64px;text-align:center;line-height:1.15}.clg{font-size:13px;opacity:.85;line-height:1.5;min-height:80px}
 .prow{display:flex;width:100%;gap:8px;align-items:center;text-align:left;margin:4px 0;padding:10px;font-size:14px}.prow span{flex:1}.prow small{opacity:.7}
-body.tv #app{max-width:none;display:grid;grid-template-columns:auto 1fr;gap:20px;padding:14px;align-items:start}
-body.tv #pl,body.tv #bar{display:none}body.tv #vpw{grid-row:1/span 6}
+body.tv #app{max-width:none;display:grid;grid-template-columns:auto 1fr;gap:20px;padding:14px 14px 14px 56px;align-items:start}
+body.tv #pl,body.tv .bar{display:none}body.tv #vpw{grid-row:1/span 6}
 body.tv #tvp{display:flex;flex-direction:column;gap:12px;grid-column:2;grid-row:1/span 6;min-width:0}
 .tvh{display:flex;justify-content:space-between;align-items:center;font-size:clamp(22px,2.6vw,44px);font-weight:900;letter-spacing:2px}.tvh span{font-size:.7em;letter-spacing:0}
 .tvpl{display:grid;gap:10px}
@@ -97,14 +96,30 @@ body.tv #tvp{display:flex;flex-direction:column;gap:12px;grid-column:2;grid-row:
 .tvq{position:fixed;right:1.5vw;bottom:3vh;background:var(--card);border:6px solid #fcd116;border-radius:28px;padding:26px 36px;z-index:35;box-shadow:0 10px 50px #000a;text-align:center;font-size:clamp(18px,2vw,34px);max-width:34vw}.tvq button{display:none}.tvq .ph{font-size:clamp(34px,5vw,80px)}
 body.tv #tb{font-size:clamp(20px,2.6vw,44px);padding:18px 30px;top:18px}
 .tvcode{font-size:min(20vw,220px);font-weight:900;letter-spacing:.15em;line-height:1}.tvj{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}.tvj .tvc{min-width:180px;flex-direction:column;text-align:center;border-left:0;border-bottom:10px solid var(--c)}.tvl{font-size:clamp(16px,2vw,28px);text-align:center}
+#app{padding-top:46px}
+#hb,#hm{position:fixed;top:calc(env(safe-area-inset-top,0px) + 6px);width:36px;height:36px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--fg);font-weight:900;font-size:18px;display:flex;align-items:center;justify-content:center;z-index:48;padding:0;box-shadow:0 2px 6px #0003;flex:none}
+#hb{left:8px}#hm{right:8px}body.tv #hm{right:auto;left:8px;top:calc(env(safe-area-inset-top,0px) + 50px)}
+#ver{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 2px);text-align:center;font-size:10px;opacity:.55;z-index:300;pointer-events:none;color:var(--fg);text-shadow:0 0 3px var(--bg)}
+.ti{width:100%;margin:4px 0;font:inherit;font-size:16px;padding:10px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--fg);-webkit-user-select:text;user-select:text}
+.crd{margin-top:6px;text-align:center;font-size:13px;font-weight:800;opacity:.8}
+#sp{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#0b1a3a;transition:opacity .5s}#sp.out{opacity:0;pointer-events:none}
+.spb{position:absolute;left:0;right:0}.b1{top:0;height:50%;background:#fcd116;animation:sli .7s ease-out both}.b2{top:50%;height:25%;background:#003893;animation:slr .7s .15s ease-out both}.b3{top:75%;height:25%;background:#ce1126;animation:sli .7s .3s ease-out both}
+.spc{position:relative;background:#fffdf6;border-radius:26px;padding:22px 16px;text-align:center;box-shadow:0 12px 40px #0006;max-width:92vw;color:#1d1a14;animation:pop .6s .5s cubic-bezier(.3,1.5,.5,1) both}
+.spd{font-size:64px;display:inline-block;animation:spin 1.2s .6s ease-out both}
+.spt{margin:6px 0;font-size:clamp(28px,9vw,46px);letter-spacing:2px}.spt span{display:inline-block;animation:pop .5s cubic-bezier(.3,1.6,.5,1) both}
+.sps{font-weight:800;font-size:15px;opacity:0;animation:fi .6s 1.9s both}
+.spm{margin-top:8px}.spm span{display:inline-block;font-size:30px;margin:0 4px;animation:bnc .6s ease-in-out infinite alternate}
+.spl{height:10px;border-radius:6px;background:#0002;overflow:hidden;margin:14px auto 6px;width:220px}.spl i{display:block;height:100%;background:#ce1126;animation:ld 3.2s linear both}
+@keyframes sli{from{transform:translateX(-100%)}}@keyframes slr{from{transform:translateX(100%)}}@keyframes pop{from{transform:scale(0) rotate(-25deg);opacity:0}}@keyframes spin{from{transform:rotate(-720deg) scale(.2);opacity:0}}@keyframes fi{to{opacity:1}}@keyframes bnc{to{transform:translateY(-10px)}}@keyframes ld{from{width:0}}
 </style></head><body>
 <div id="app"><div id="pl"></div><div id="vpw"><div id="vp"><div id="bd"></div><div id="cam"></div><div id="cm"></div></div></div><div id="ctl"></div>
-<div id="bar"><button id="br" class="pri" disabled>🎲 Tirar</button><button id="bm" disabled>🏠 Propiedades</button><button id="be" disabled>⏭ Terminar</button></div><div id="bar"><button id="bt" disabled>🤝 Intercambiar</button><button id="bw" disabled>🏳️ Rendirse</button><button id="bz" style="flex:none;width:52px;padding:13px 0">🎥</button><button id="bs" style="flex:none;width:52px;padding:13px 0">🔊</button></div><div id="bar"><button id="bq" disabled>💬 Mensajes y emojis</button></div><div id="bar" class="ctlonly"><button id="bo" disabled>👀 Otros jugadores</button><button id="bcr" disabled>📜 Cartas</button></div><div id="tvp"></div></div>
+<div class="bar"><button id="br" class="pri" disabled>🎲 Tirar</button><button id="bm" disabled>🏠 Propiedades</button><button id="be" disabled>⏭ Terminar</button></div><div class="bar"><button id="bt" disabled>🤝 Intercambiar</button><button id="bw" disabled>🏳️ Rendirse</button><button id="bz" style="flex:none;width:52px;padding:13px 0">🎥</button><button id="bs" style="flex:none;width:52px;padding:13px 0">🔊</button></div><div class="bar"><button id="bq" disabled>💬 Mensajes y emojis</button></div><div class="bar ctlonly"><button id="bo" disabled>👀 Otros jugadores</button><button id="bcr" disabled>📜 Cartas</button></div><div id="tvp"></div></div>
 <div id="md"></div><div id="bk"></div><div id="nb"></div><div id="tb"></div>
+<button id="hb" aria-label="Ayuda">?</button><button id="hm" aria-label="Inicio">🏠</button><div id="ver"></div><div id="sp"></div>
 <div id="st"></div>
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script>
-const $=id=>document.getElementById(id),sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let GEN=0;const $=id=>document.getElementById(id),sleep=ms=>{const g=GEN;return new Promise(r=>setTimeout(()=>{if(g===GEN)r()},ms))};
 const COL={br:'#8b5a2b',lb:'#7fd3f7',pk:'#e75fa8',or:'#f59a23',rd:'#e53935',yl:'#fdd835',gr:'#2e9e5b',db:'#1e4fb5'};
 const pp=(n,e,g,pr,rn,hc)=>({t:'p',n,e,g,pr,rn,hc}),rr=(n,e)=>({t:'r',n,e,pr:200}),uu=(n,e)=>({t:'u',n,e,pr:150}),sp=(t,n,e,a)=>({t,n,e,a});
 const S=[sp('go','SALIDA','🇨🇴'),pp('Mitú','🌿','br',60,2,50),sp('cc','Minga','🤝'),pp('Inírida','🦜','br',60,4,50),sp('tax','IVA','🧾',200),rr('TransMilenio','🚌'),pp('Riohacha','🏜️','lb',100,6,50),sp('ch','Lotería','🎟️'),pp('Santa Marta','🏖️','lb',100,6,50),pp('Valledupar','🪗','lb',120,8,50),
@@ -428,23 +443,22 @@ function hostNet(p){p.on('connection',hostConn);let L=0;
  const rc=()=>{if(!p.disconnected||p.destroyed){L=0;return}try{p.reconnect()}catch(e){}setTimeout(rc,3000)};
  p.on('disconnected',()=>{netMsg('📡 Sin señal: reconectando…');if(!L){L=1;setTimeout(rc,1500)}});
  p.on('error',e=>{if(['network','server-error','socket-error','socket-closed'].includes(e.type)&&p.disconnected&&!L){L=1;setTimeout(rc,3000)}})}
-function openHost(code){return new Promise((ok,no)=>{const mk=n=>{RC=code||Math.random().toString(36).slice(2,6).padEnd(4,'x');const p=new Peer('mcol-'+RC);
+function openHost(code){return new Promise((ok,no)=>{const mk=n=>{RC=code||Math.random().toString(36).slice(2,6).padEnd(4,'x');const p=new Peer('mcol-'+RC,{config:iceCfg()});
   p.on('open',()=>{if(!PR){PR=p;hostNet(p);ok()}else{netMsg('✅ Señal recuperada');setTimeout(()=>netMsg(''),2500)}});
   p.on('error',e=>{if(PR)return;if(e.type==='unavailable-id'&&n<8)setTimeout(()=>mk(n+1),code?3000:0);else no(e)})};
  mk(0);setTimeout(()=>{if(!PR)no(new Error('Tiempo agotado conectando con el servidor de salas'))},30000)})}
 async function lobby(){const st=$('st'),need=cfg.map((c,i)=>c.s===3?i:-1).filter(i=>i>=0);
  st.innerHTML='<h2>Creando sala…</h2>';
- try{if(typeof Peer==='undefined')throw new Error('No se pudo cargar PeerJS. Revisa tu internet.');if(!PR)await openHost()}
- catch(e){st.innerHTML=`<h2>No se pudo crear la sala</h2><p>${e.message||e.type||e}</p><button class="pri" onclick="location.reload()" style="flex:none;width:200px">Volver</button>`;throw e}
+ await hostUp(st);
  await new Promise(done=>{LU=()=>{const n=need.filter(i=>CH_[i]!=null).length;st.innerHTML=`<h2>Sala en línea</h2><p>Tus amigos abren el juego, tocan “Unirme” y escriben este código:</p><div style="font-size:56px;font-weight:900;letter-spacing:8px">${RC.toUpperCase()}</div><p>Conectados: ${n} de ${need.length}</p>${need.map(i=>`<p>${EM[i]} ${cfg[i].n}: ${CH_[i]!=null?'✅ listo':'⏳ esperando…'}</p>`).join('')}<button id="cn" class="pri" style="flex:none;width:240px">${n<need.length?'Empezar (faltantes = bots)':'¡Empezar!'}</button>`;$('cn').onclick=done};LU()});
  LU=null;need.forEach(i=>{if(CH_[i]==null)cfg[i].s=2})}
 function gTry(c,ui){let done=0;try{PR&&PR.destroy()}catch(e){}
  const fail=m=>{if(!done){done=1;ui(m)}};
- const p=new Peer();PR=p;p.on('error',e=>fail(e.type==='peer-unavailable'?'sala':'net'));
+ const p=new Peer(undefined,{config:iceCfg()});PR=p;p.on('error',e=>fail(e.type==='peer-unavailable'?'sala':'net'));
  p.on('open',()=>{const h=p.connect('mcol-'+c,{reliable:true});HC=h;
   h.on('open',()=>{if(done)return;done=1;isG=true;GCODE=c;try{localStorage.setItem('mcol-room',c)}catch(e){}h.send({t:'hello',tok:TOKEN,n:MYN,ch:MYC});ui(null)});
   h.on('data',gmsg);h.on('close',()=>{if(h===HC)gLost()})});
- setTimeout(()=>fail('timeout'),12000)}
+ setTimeout(()=>fail('timeout'),25000)}
 function gLost(){if(!isG||GRC)return;GRC=1;netMsg('📡 Reconectando con el anfitrión…');
  const t=()=>gTry(GCODE,m=>{if(m===null){GRC=0;netMsg('✅ Reconectado');setTimeout(()=>netMsg(''),2000)}else setTimeout(t,3000)});t()}
 function resumeGame(){let d;try{d=JSON.parse(localStorage.getItem('mcol-save'))}catch(e){}if(!d)return;
@@ -456,9 +470,9 @@ function joinUI(pre,auto){const st=$('st');st.innerHTML=`<h2>Unirme a una partid
  const go=()=>{MYN=$('mn').value.trim();const c=$('rc').value.trim().toLowerCase(),a=$('ans');if(c.length!==4){a.textContent='El código tiene 4 letras o números';return}
   if(typeof Peer==='undefined'){a.textContent='No se pudo cargar PeerJS. Revisa tu internet.';return}
   a.textContent='Conectando…';
-  gTry(c,m=>{if(m===null){a.textContent='Conectado. Buscando tu lugar…';setTimeout(()=>{if(!seatOk)a.textContent='La sala está llena o no te asignó lugar'},6000)}else a.textContent=m==='sala'?'No se encontró la sala. Revisa el código.':'No se pudo conectar. Revisa el código y tu internet.'})};
+  gTry(c,m=>{if(m===null){a.textContent='Conectado. Buscando tu lugar…';setTimeout(()=>{if(!seatOk)a.textContent='La sala está llena o no te asignó lugar'},6000)}else a.textContent=m==='sala'?'No se encontró la sala. Revisa el código.':'No se pudo conectar. Revisa el código y tu internet. Si están en redes distintas, prueba con ? → Conexión avanzada.'})};
  $('cn').onclick=go;$('mc').onclick=()=>{MYN=$('mn').value;pickG(()=>joinUI($('rc').value))};$('mr').onclick=()=>{$('mn').value=NMS[Math.random()*NMS.length|0]};if(auto)go()}
-function gmsg(m){if(m.t==='seat'){seatOk=1;$('st').innerHTML=`<h2>${m.e} ${m.n}</h2><p>¡Estás dentro! Espera a que el anfitrión empiece la partida.</p>${m.tv?'<button id="rdy" class="pri" style="flex:none;width:240px">✅ Estoy listo</button>':''}`;if(m.lb)$('st').style.display='flex';if(m.tv&&$('rdy')){let rd=0;$('rdy').onclick=()=>{rd=!rd;gs({t:'rdy',v:rd?1:0});$('rdy').textContent=rd?'⏳ Listo (toca para cancelar)':'✅ Estoy listo'}}}else if(m.t==='hi')ME=m.me;else if(m.t==='s'){const ol=last.join(),op=P.map(p=>p.pos).join(),oc=P[ME]?P[ME].cash:0,opa=P.map(p=>p.pos);({P,O,H,M,cur,last,logs,want}=m.s);P.forEach((p,k)=>{if(opa[k]!=null&&opa[k]!==p.pos)camFollow(k)});TL=m.s.tl||0;RD=m.s.rd||0;LM=m.s.lm||0;TVM=m.s.tv?1:0;if(TVM)camOn=false;document.body.classList.toggle('ctl',!!TVM);if(last.join()!==ol)sfx('dice');else if(P.map(p=>p.pos).join()!==op)sfx('step');if(P[ME]&&oc){if(P[ME].cash>oc)sfx('coin');else if(P[ME].cash<oc)sfx('pay')}$('st').style.display='none';render()}else if(m.t==='a')ask(m.h,m.b).then(i=>gs({t:'r',i}));else if(m.t==='chat'){toast(m.s);sfx('chat')}else if(m.t==='c')$('md').style.display='none'}
+function gmsg(m){if(!isG)return;if(m.t==='seat'){seatOk=1;$('st').innerHTML=`<h2>${m.e} ${m.n}</h2><p>¡Estás dentro! Espera a que el anfitrión empiece la partida.</p>${m.tv?'<button id="rdy" class="pri" style="flex:none;width:240px">✅ Estoy listo</button>':''}`;if(m.lb)$('st').style.display='flex';if(m.tv&&$('rdy')){let rd=0;$('rdy').onclick=()=>{rd=!rd;gs({t:'rdy',v:rd?1:0});$('rdy').textContent=rd?'⏳ Listo (toca para cancelar)':'✅ Estoy listo'}}}else if(m.t==='hi')ME=m.me;else if(m.t==='s'){const ol=last.join(),op=P.map(p=>p.pos).join(),oc=P[ME]?P[ME].cash:0,opa=P.map(p=>p.pos);({P,O,H,M,cur,last,logs,want}=m.s);P.forEach((p,k)=>{if(opa[k]!=null&&opa[k]!==p.pos)camFollow(k)});TL=m.s.tl||0;RD=m.s.rd||0;LM=m.s.lm||0;TVM=m.s.tv?1:0;if(TVM)camOn=false;document.body.classList.toggle('ctl',!!TVM);if(last.join()!==ol)sfx('dice');else if(P.map(p=>p.pos).join()!==op)sfx('step');if(P[ME]&&oc){if(P[ME].cash>oc)sfx('coin');else if(P[ME].cash<oc)sfx('pay')}$('st').style.display='none';render()}else if(m.t==='a')ask(m.h,m.b).then(i=>{if(i==='h')goHome(true);else gs({t:'r',i})});else if(m.t==='home'){goHome(true);setTimeout(()=>toast('🏠 El anfitrión cerró la sala'),400)}else if(m.t==='chat'){toast(m.s);sfx('chat')}else if(m.t==='c')$('md').style.display='none'}
 let RD=0,LM=0,MODE=0,ASKR=null,CD={};
 try{MODE=+localStorage.getItem('mcMode')||0;if(![0,30,50].includes(MODE))MODE=0}catch(e){}
 const DURT=()=>MODE?`⚡ Modo rápido: ${MODE} turnos por jugador`:'⏳ Duración: normal (hasta que quede uno)';
@@ -468,7 +482,7 @@ async function finish(lim){over=true;clrT();try{localStorage.removeItem('mcol-sa
  const rows=rk.map((k,n)=>{const p=P[k],pr=owned(k),hs=pr.reduce((a,i)=>a+(H[i]>4?0:H[i]),0),ht=pr.filter(i=>H[i]>4).length;
   return `<tr${n?'':' style="font-weight:900;background:var(--mid)"'}><td>${n?n+1:'🏆'}</td><td>${p.e} ${p.name}${p.out?' 💥':''}</td><td>$${p.out?0:nw(k)}M</td><td>${pr.length}</td><td>${hs}🏠 ${ht}🏨</td></tr>`}).join('');
  const h=`<div class="pc"><div class="ph">🏆</div><h3>¡${w.name} ganó!</h3><p>${lim?`Terminó el modo rápido (${LM} turnos): gana el mayor patrimonio.`:`${w.e} ¡La tierra es de quien la compra!`}</p></div><table class="sm"><tr><th></th><th>Jugador</th><th>Patrimonio</th><th>Prop.</th><th>Casas</th></tr>${rows}</table><p style="font-size:12px;opacity:.7;text-align:center;margin:8px 0 0">Rondas jugadas: ${lim?RD:RD+1}</p>`;
- tx('*',{t:'a',h,b:[['o','Cerrar']]});await ask(h,[['r','Jugar de nuevo','pri']]);setup()}
+ tx('*',{t:'a',h,b:[['o','Cerrar'],['h','🏠 Volver al inicio']]});const r=await ask(h,[['r','Jugar de nuevo','pri'],['h','🏠 Volver al inicio']]);if(r==='h')goHome(true);else setup()}
 function forceClose(pi,id){const p=P[pi];if(p&&p.remote){tx(CH_[p.id],{t:'c'});RR[pi]&&RR[pi](id)}else if(ASKR){$('md').style.display='none';const r=ASKR;ASKR=null;r(id)}}
 async function sess(pi,fn){clrT();setT(()=>{say('⏱ Se acabó el tiempo');forceClose(pi,'x')},30000);try{await fn(pi)}finally{clrT();armBtn()}}
 async function debtUI(pi,amt){const p=P[pi];let to=0;setT(()=>{to=1;forceClose(pi,'x')},30000);
@@ -496,7 +510,7 @@ addEventListener('resize',tvFit);
 function tvRender(){if(!TVM||isG||!P.length)return;const cp=P[cur];
  $('tvp').innerHTML=`<div class="tvh"><b>PAISANOPOLY</b><span>Sala <b>${RC.toUpperCase()}</b></span></div><div class="tvpl">${P.map((p,i)=>`<div class="tvc${i===cur?' on':''}${p.out?' out':''}" style="--c:${p.col}"><span class="e">${p.e}</span><div><b>${esc(p.name)}</b><small>${owned(i).length} propiedades · ${p.out?'eliminado':p.jail>0?'⛓️ en la cárcel':p.away?'📴 desconectado':p.bot?'🤖 bot':'📱 conectado'}</small></div><span class="m">$${p.cash}M</span></div>`).join('')}</div><div class="tvt">${cp.e} Turno de ${esc(cp.name)}${TL>0?` <span class="tm">⏱ ${TL}s</span>`:''}${LM?` · ronda ${Math.min(RD+1,LM)}/${LM}`:''}</div><div class="tvlog">${logs.slice(0,6).map(l=>`<div>${l}</div>`).join('')}</div>${PEND&&P[PEND.pi]?`<div class="tvq"><h2>${P[PEND.pi].e} ${esc(P[PEND.pi].name)} está decidiendo…</h2>${PEND.h}</div>`:''}`}
 function ctlRender(){if(!isG||!TVM||!P[ME])return;const me=P[ME],my=cur===ME;
- $('ctl').innerHTML=`<div class="cm1" style="--c:${me.col}"><div class="cme">${me.e}</div><div><b>${esc(me.name)}</b><div class="cmo">$${me.cash}M</div></div></div><div class="cst${my?' my':''}">${me.out?'💥 Estás fuera de la partida':my?'🎯 ¡Es tu turno!'+(TL>0?' ⏱ '+TL+'s':''):'Turno de '+P[cur].e+' '+esc(P[cur].name)}</div><div class="cdc">${DI[last[0]-1]}${DI[last[1]-1]}</div><div class="clg">${logs.slice(0,5).map(l=>`<div>${l}</div>`).join('')}</div>`}
+ $('ctl').innerHTML=`<div class="cm1" style="--c:${me.col}"><div class="cme">${me.e}</div><div><b>${esc(me.name)}</b><div class="cmo">$${me.cash}M</div></div></div><div class="cst${my?' my':''}">${me.out?'💥 Estás fuera de la partida':my?'🎯 ¡Es tu turno!'+(TL>0?' ⏱ '+TL+'s':''):'Turno de '+P[cur].e+' '+esc(P[cur].name)}</div>${LM?`<div class="crd">⚡ Modo rápido · ronda ${Math.min(RD+1,LM)}/${LM}</div>`:''}<div class="cdc">${DI[last[0]-1]}${DI[last[1]-1]}</div><div class="clg">${logs.slice(0,5).map(l=>`<div>${l}</div>`).join('')}</div>`}
 function whyNo(pi,i){const s=S[i];if(s.t!=='p')return 'Solo las ciudades llevan casas';if(!full(pi,i))return 'Necesitas todo el grupo de color';if(GR[s.g].some(j=>M[j]))return 'Hay propiedades hipotecadas en el grupo';if(H[i]>=5)return 'Ya tiene hotel';if(H[i]>Math.min(...GR[s.g].map(j=>H[j])))return 'Construye parejo en el grupo';return 'No te alcanza el dinero'}
 function act(pi,a,i){const p=P[pi];if(!p||p.out||!Number.isInteger(i)||i<0||i>39||O[i]!==pi)return;const s=S[i],un=Math.ceil(s.pr*.55);let msg='';
  if(a==='b'){if(!canBuild(pi,i))msg=whyNo(pi,i);else{p.cash-=s.hc;H[i]++;sfx('house');say(`🏠 ${p.name} construyó en ${s.n}`)}}
@@ -525,12 +539,11 @@ async function tvStart(){TVM=1;camOn=false;document.body.classList.add('tv');cfg
  try{await tvLobby()}catch(e){TVM=0;document.body.classList.remove('tv');return}
  start()}
 async function tvLobby(){const st=$('st');st.classList.add('tvst');st.innerHTML='<h2>Creando sala…</h2>';
- try{if(typeof Peer==='undefined')throw new Error('No se pudo cargar PeerJS. Revisa tu internet.');if(!PR)await openHost()}
- catch(e){st.innerHTML=`<h2>No se pudo crear la sala</h2><p>${e.message||e.type||e}</p><button class="pri" onclick="location.reload()" style="flex:none;width:200px">Volver</button>`;throw e}
+ await hostUp(st);
  RDY={};cfg.forEach((c,i)=>{if(CH_[i]!=null)tx(CH_[i],{t:'seat',e:EM[i],n:cfg[i].n,tv:1,lb:1})});
  await new Promise(done=>{const draw=()=>{const jn=cfg.map((c,i)=>i).filter(i=>CH_[i]!=null),ok=jn.length>=2&&jn.every(i=>RDY[i]);
-  st.innerHTML=`<div class="flag" style="max-width:520px">PAISANOPOLY</div><p class="tvl">¡La tierra es de quien la compra!</p><p class="tvl">Entra desde tu celular a<br><b>${esc(location.origin+location.pathname)}</b><br>toca “Unirme” y escribe el código:</p><div class="tvcode">${RC.toUpperCase()}</div><div class="tvj">${cfg.map((c,i)=>CH_[i]!=null?`<div class="tvc on" style="--c:${PC[i]}"><span class="e">${CHR[c.ch][0]}</span><b>${esc(c.n)}</b><small>${RDY[i]?'✅ Listo':'⏳ Eligiendo…'}</small></div>`:`<div class="tvc out" style="--c:${PC[i]}"><span class="e">📱</span><small>Esperando…</small></div>`).join('')}</div><button id="cn" class="pri" ${ok?'':'disabled'} style="flex:none;padding:16px 40px;font-size:20px">${ok?'¡Empezar partida!':jn.length<2?'Faltan jugadores (mínimo 2)':'Esperando que todos estén listos'}</button><button id="cf" ${jn.length>=2?'':'disabled'} style="flex:none">Empezar ya con los conectados</button>`;
-  $('cn').onclick=()=>{if(ok)done()};$('cf').onclick=()=>{if(jn.length>=2)done()}};LU=draw;draw()});
+  st.innerHTML=`<div class="flag" style="max-width:520px">PAISANOPOLY</div><p class="tvl">¡La tierra es de quien la compra!</p><p class="tvl">Entra desde tu celular a<br><b>${esc(location.origin+location.pathname)}</b><br>toca “Unirme” y escribe el código:</p><div class="tvcode">${RC.toUpperCase()}</div><div class="tvj">${cfg.map((c,i)=>CH_[i]!=null?`<div class="tvc on" style="--c:${PC[i]}"><span class="e">${CHR[c.ch][0]}</span><b>${esc(c.n)}</b><small>${RDY[i]?'✅ Listo':'⏳ Eligiendo…'}</small></div>`:`<div class="tvc out" style="--c:${PC[i]}"><span class="e">📱</span><small>Esperando…</small></div>`).join('')}</div><button id="md2" style="flex:none">${DURT()}</button><button id="cn" class="pri" ${ok?'':'disabled'} style="flex:none;padding:16px 40px;font-size:20px">${ok?'¡Empezar partida!':jn.length<2?'Faltan jugadores (mínimo 2)':'Esperando que todos estén listos'}</button><button id="cf" ${jn.length>=2?'':'disabled'} style="flex:none">Empezar ya con los conectados</button>`;
+  $('cn').onclick=()=>{if(ok)done()};$('cf').onclick=()=>{if(jn.length>=2)done()};$('md2').onclick=()=>{MODE=MODE===0?30:MODE===30?50:0;try{localStorage.setItem('mcMode',MODE)}catch(e){}draw()}};LU=draw;draw()});
  LU=null;st.classList.remove('tvst');cfg.forEach((c,i)=>{if(CH_[i]==null)c.s=0})}
 function start(){
  P=cfg.map((c,i)=>({name:c.n||'J'+(i+1),bot:c.s===2,remote:c.s===3,id:i,tok:TK[i]||'',on:c.s,e:EM[i],col:PC[i],pos:0,cash:1500,jail:0,k:0,out:false})).filter(p=>p.on);
@@ -552,5 +565,41 @@ $('bm').onclick=()=>{if(isG){if(TVM)propsUI(ME);else if(want&&cur===ME)gs({t:'m'
 $('bt').onclick=()=>{if(isG){if(want&&cur===ME)gs({t:'tr'})}else if(want&&!P[cur].bot&&!P[cur].remote){sess(cur,trade)}};
 $('bw').onclick=async()=>{const ok=isG?(want&&cur===ME):(want&&!P[cur].bot&&!P[cur].remote);if(!ok)return;if(await ask('<div class="pc"><h3>🏳️ ¿Rendirte?</h3><p>Perderás tus propiedades y saldrás de la partida.</p></div>',[['n','Cancelar'],['y','Rendirme','pri']])==='y'){if(isG)gs({t:'sur'});else surrender(cur)}};
 $('bd').onclick=e=>{const c=e.target.closest('.c');if(c&&$('md').style.display!=='flex')ask(pcard(+c.dataset.i),[['x','Cerrar','pri']])};
+const VER='v2.0.2 · 2026-12-05 · #c7ed46';
+$('ver').textContent='Paisanopoly '+VER;
+const ICE0=[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'},{urls:'stun:stun.cloudflare.com:3478'},{urls:['turn:openrelay.metered.ca:80','turn:openrelay.metered.ca:443','turn:openrelay.metered.ca:443?transport=tcp','turns:openrelay.metered.ca:443?transport=tcp'],username:'openrelayproject',credential:'openrelayproject'}];
+function iceCfg(){let c=[];try{c=JSON.parse(localStorage.getItem('mcol-turn')||'[]')}catch(e){}return{iceServers:[...ICE0,...c],iceCandidatePoolSize:4}}
+async function hostUp(st){try{if(typeof Peer==='undefined')throw new Error('No se pudo cargar PeerJS. Revisa tu internet.');if(!PR)await openHost()}
+ catch(e){st.innerHTML=`<h2>No se pudo crear la sala</h2><p>${e.message||e.type||e}</p><button class="pri" onclick="location.reload()" style="flex:none;width:200px">Volver</button>`;throw e}}
+async function turnUI(){let c={};try{c=JSON.parse(localStorage.getItem('mcol-turn')||'[]')[0]||{}}catch(e){}
+ const r=await ask(`<h3 style="margin:0">⚙️ Servidor TURN propio</h3><p style="font-size:13px">Ayuda a conectar jugadores de redes distintas. Escribe los datos de tu proveedor (por ejemplo, una cuenta gratis en metered.ca). Debe guardarse en cada dispositivo.</p><input id="tu" class="ti" placeholder="turn:servidor.com:443" value="${esc([].concat(c.urls||[]).join(' '))}"><input id="tn" class="ti" placeholder="usuario" value="${esc(c.username||'')}"><input id="tc" class="ti" placeholder="contraseña" value="${esc(c.credential||'')}">`,[['x','Cancelar'],['d','Borrar'],['s','Guardar','pri']]);
+ try{if(r==='s'){const u=$('tu').value.trim().split(/[\s,]+/).filter(Boolean);if(u.length)localStorage.setItem('mcol-turn',JSON.stringify([{urls:u,username:$('tn').value.trim(),credential:$('tc').value.trim()}]));toast('✅ Guardado. Se usará en la próxima conexión')}else if(r==='d'){localStorage.removeItem('mcol-turn');toast('Servidor TURN borrado')}}catch(e){}}
+const HLP=[
+['🎲','Cómo se juega',[['Tu turno','Toca 🎲 Tirar y tu ficha avanza lo que sumen los dados. Si sacas dobles (los dos dados iguales) tiras otra vez; con 3 dobles seguidos vas a la cárcel. Al terminar toca ⏭ Terminar.'],['Casillas','Toca cualquier casilla del tablero para ver su ficha. Cada vez que pasas por la Salida cobras $200M.'],['Turnos','El panel de jugadores muestra de quién es el turno y cuánto dinero tiene cada uno.']]],
+['🏠','Propiedades',[['Comprar','Si caes en una ciudad sin dueño puedes comprarla. Si no la compras, o no te alcanza, se subasta.'],['Construir','En 🏠 Propiedades, con todas las ciudades de un color puedes poner casas (hasta 4) y luego un hotel. Se construye parejo en el grupo.'],['Hipotecar','Una propiedad sin casas se hipoteca y recibes la mitad de su precio; no cobra alquiler hasta deshipotecarla (la mitad + 10%).'],['Ficha','Muestra precio, alquileres con casas y hotel, costos y dueño. Desde ahí construyes, vendes o hipotecas.']]],
+['💸','Dinero y deudas',[['Alquiler e impuestos','Se pagan solos al caer en la casilla.'],['Si no te alcanza','Eliges qué casas vender o qué propiedades hipotecar (30 s). Si no puedes, toca “No puedo pagar”.'],['Pregunta de salvación','Al quebrar tienes una oportunidad por partida: si aciertas una pregunta de Colombia, el banco paga tu deuda y te deja $200M.'],['Rendirse','🏳️ Rendirse te saca de la partida y pierdes tus propiedades.']]],
+['🤝','Subastas e intercambios',[['Subasta','Cada jugador pasa o sube $10M o $50M. Gana la oferta más alta.'],['Intercambiar','En tu turno toca 🤝 Intercambiar: eliges jugador, propiedades y dinero. El otro acepta o rechaza (40 s). No se intercambian ciudades de grupos con casas.']]],
+['🃏','Cartas',[['Lotería y Minga','Las casillas 🎟️ y 🤝 sacan una carta de 🍀 Fortuna o 💀 Desgracia.'],['Salir de la cárcel','La carta se guarda y la usas cuando estés preso.'],['Consultar','En pantalla compartida, 📜 Cartas muestra todas las cartas posibles.']]],
+['⛓️','Cárcel',[['Entrar','Cayendo en 👮, con 3 dobles seguidos o por ciertas cartas.'],['Salir','Saca dobles, paga $50M o usa una carta. Tras 3 intentos pagas $50M y sales.'],['Preso','Mientras estás preso sigues cobrando alquileres.']]],
+['⏱️','Tiempo y duración',[['Reloj','40 s por decisión y 30 s para gestionar propiedades, intercambiar o juntar dinero.'],['Inactividad','Si pasan 3 turnos seguidos sin que juegues, sales de la partida.'],['Modo rápido','30 o 50 turnos por jugador; al terminar gana el mayor patrimonio. Se elige antes de empezar y funciona igual en pantalla compartida.']]],
+['📱','Jugar con amigos',[['Crear sala','Pon a tus amigos en 📱 Amigo y toca ¡Jugar!: te da un código de 4 letras.'],['Unirse','Abre el juego, toca Unirme y escribe el código.'],['Reconectar','Si se cae la señal, el juego reintenta solo. Si cerraste la página: 🔄 Volver a la sala. Mientras no estás, un bot juega por ti.']]],
+['📺','Pantalla compartida',[['Empezar','En el computador o TV toca 📺 Modo TV. Cada amigo se une con el código desde su celular, elige ficha y nombre y toca ✅ Estoy listo.'],['Tu celular','Es tu control: tiras, compras, construyes, intercambias y ves tus propiedades y las de los demás.'],['El TV','Muestra el tablero, los dados, el dinero y lo que va pasando.']]],
+['🔘','Botones',[['?','Esta ayuda.'],['🏠','Volver al inicio (pide confirmación).'],['🎥 y 🔊','La cámara que sigue a la ficha y el sonido; se apagan tocándolos.'],['💬','Mensajes rápidos y emojis para los demás jugadores.'],['📖','Libro de reglas ilustrado, en la pantalla de inicio.']]],
+['⚙️','Conexión avanzada',[['Redes distintas','Si tus amigos están en otra red (datos móviles u otra casa) y no logran conectar, puede faltar un servidor TURN.'],['Configurarlo','Si tienes uno (por ejemplo, una cuenta gratis en metered.ca) guárdalo aquí, en cada dispositivo.']],1]];
+async function helpUI(){for(;;){const r=await ask(`<h3 style="margin:0 0 8px">❓ Ayuda</h3><p style="margin:0 0 6px;font-size:13px;opacity:.7">Elige un tema:</p>${HLP.map((c,k)=>`<button data-i="h${k}" class="prow"><span style="font-size:22px;flex:none">${c[0]}</span><span>${c[1]}</span></button>`).join('')}`,[['x','Cerrar']]);if(r==='x')return;
+ const c=HLP[+r.slice(1)],r2=await ask(`<h3 style="margin:0 0 8px">${c[0]} ${c[1]}</h3>${c[2].map(([t,x])=>`<p style="margin:8px 0"><b>${t}</b><br><span style="font-size:14px">${x}</span></p>`).join('')}${c[3]?'<button data-i="turn" class="pri" style="width:100%;margin-top:6px">⚙️ Configurar servidor TURN</button>':''}`,[['b','◀ Temas'],['x','Cerrar']]);
+ if(r2==='x')return;if(r2==='turn')await turnUI()}}
+function netReset(){const h=HC;HC=null;isG=false;GRC=0;seatOk=0;try{h&&h.close()}catch(e){}try{PR&&PR.destroy()}catch(e){}PR=null;CN={};CH_={};RR={};RDY={};TK={};LU=null}
+async function goHome(force){const st=$('st');if(st.style.display!=='none'&&st.querySelector('#go'))return;
+ if(!force){const r=await ask(`<div class="pc"><h3>🏠 ¿Volver al inicio?</h3><p>${isG?'Saldrás de la partida.':P.length&&!over?'Se cerrará la partida para todos.':'Saldrás de esta pantalla.'}</p></div>`,[['n','Cancelar'],['y','Volver al inicio','pri']]);if(r!=='y')return}
+ GEN++;over=true;clrT();want='';res=null;ASKR=null;$('md').style.display='none';$('bk').style.display='none';
+ if(!isG){try{tx('*',{t:'home'})}catch(e){}try{localStorage.removeItem('mcol-save')}catch(e){}}
+ if(isG)netReset();else setTimeout(netReset,200);document.body.classList.remove('tv','ctl');camOn=true;camReset();st.classList.remove('tvst');setup()}
+(()=>{const sp=$('sp'),L=[...'PAISANOPOLY'].map((c,i)=>`<span style="animation-delay:${.9+i*.07}s">${c}</span>`).join(''),E=['🏔️','☕','💃','🦜','🐆'].map((e,i)=>`<span style="animation-delay:${i*.12}s">${e}</span>`).join(''),
+ M=['Contando los pesos…','Calentando el tinto ☕','Afinando el acordeón 🪗','Repartiendo escrituras 📜','Barajando la Lotería 🎟️'];let k=0;
+ sp.innerHTML=`<div class="spb b1"></div><div class="spb b2"></div><div class="spb b3"></div><div class="spc"><div class="spd">🎲</div><h1 class="spt">${L}</h1><div class="sps">¡La tierra es de quien la compra!</div><div class="spm">${E}</div><div class="spl"><i></i></div><small id="spx">${M[0]}</small></div>`;
+ const iv=setInterval(()=>{k=(k+1)%M.length;const x=$('spx');if(x)x.textContent=M[k]},650),end=()=>{clearInterval(iv);sp.classList.add('out');setTimeout(()=>sp.remove(),600)};sp.onclick=end;setTimeout(end,3400)})();
+$('hb').onclick=helpUI;$('hm').onclick=()=>goHome();
+setInterval(()=>{const st=$('st');$('hm').style.display=st.style.display!=='none'&&st.querySelector('#go')?'none':'flex'},400);
 setup();
 </script></body></html>
