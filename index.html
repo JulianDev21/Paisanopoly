@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>PAISANOPOLY</title><meta name="apple-mobile-web-app-title" content="Paisanopoly">
+<title>PAISANOPOLY</title><meta name="apple-mobile-web-app-title" content="Paisanopoly"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#fcd116"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='32' fill='%23fcd116'/><rect y='32' width='64' height='16' fill='%23003893'/><rect y='48' width='64' height='16' fill='%23ce1126'/><circle cx='32' cy='32' r='21' fill='%23fffdf6'/><path d='M32 15 15 30h5v15h9v-9h6v9h9V30h5z' fill='%23ce1126'/></svg>">
 <style>
 :root{--bg:#fff3cf;--fg:#1d1a14;--card:#fffdf6;--cell:#fdf3d0;--line:#c9b878;--mid:#ffe9a8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1626;--fg:#f3ecd8;--card:#1a2540;--cell:#22304f;--line:#44577f;--mid:#16213a;color-scheme:dark}}
@@ -77,7 +77,6 @@ textarea{width:100%;max-width:340px;height:90px;font-size:12px;border-radius:12p
 #tb{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);left:50%;transform:translateX(-50%);background:var(--card);border:2px solid var(--line);border-radius:16px;padding:8px 14px;font-weight:800;font-size:14px;z-index:45;box-shadow:0 4px 14px #0005;max-width:92vw;display:none;text-align:center}
 table.sm{width:100%;border-collapse:collapse;font-size:12px;margin-top:10px}table.sm td,table.sm th{padding:5px 3px;text-align:center;border-bottom:1px solid var(--line)}table.sm td:nth-child(2){text-align:left}
 #ctl,#tvp{display:none}
-.bar.ctlonly{display:none}
 body.ctl #vpw,body.ctl #pl{display:none}body.ctl #ctl{display:block}body.ctl .bar.ctlonly{display:flex}body.ctl #bz{display:none}
 .cm1{display:flex;gap:14px;align-items:center;background:var(--card);border-radius:16px;border-left:8px solid var(--c);padding:12px}.cme{font-size:48px;line-height:1}.cmo{font-size:34px;font-weight:900}
 .cst{margin-top:8px;text-align:center;font-weight:800;font-size:18px;padding:10px;border-radius:12px;background:var(--mid)}.cst.my{background:#fcd116;color:#1d1a14;font-size:22px}
@@ -158,7 +157,7 @@ function render(){
  h+=`<div id="mid"><div class="flag">PAISANOPOLY</div><div class="sub">¡La tierra es de quien la compra!</div><div class="dice">${DI[last[0]-1]}${DI[last[1]-1]}</div><div class="turn">${cp.e} Turno de ${cp.name}${LM?` <small>(ronda ${Math.min(RD+1,LM)}/${LM})</small>`:''}${TL>0?`<span class="tm">⏱ ${TL}s</span>`:''}</div><div class="lg">${logs.slice(0,4).map(l=>`<div>${l}</div>`).join('')}</div></div>`;
  $('bd').innerHTML=h;
  $('pl').innerHTML=P.map((p,i)=>`<div class="chip${i===cur?' on':''}${p.out?' out':''}" style="--c:${p.col}">${p.e}<span>${p.away?'📴 ':''}${p.name}</span><b>$${p.cash}M</b></div>`).join('');
- const mine=isG?cur===ME:!P[cur].remote;$('br').disabled=!(mine&&want==='roll');$('be').disabled=!(mine&&want==='end');$('bm').disabled=!(mine&&want);$('bt').disabled=!(mine&&want);$('bw').disabled=!(mine&&want);$('cm').textContent=logs[0]||'';$('bq').disabled=!P.length;if(isG&&TVM){$('bm').disabled=!P.length;$('bo').disabled=!P.length;$('bcr').disabled=!P.length;$('bm').textContent='🏠 Mis propiedades'}tvFit();tvRender();ctlRender();if(!isG)bc()}
+ const mine=isG?cur===ME:!P[cur].remote;$('br').disabled=!(mine&&want==='roll');$('be').disabled=!(mine&&want==='end');$('bm').disabled=!(mine&&want);$('bt').disabled=!(mine&&want);$('bw').disabled=!(mine&&want);$('cm').textContent=logs[0]||'';$('bq').disabled=!P.length;$('bo').disabled=!P.length;$('bcr').disabled=!P.length;if(isG&&TVM){$('bm').disabled=!P.length;$('bm').textContent='🏠 Mis propiedades'}tvFit();tvRender();ctlRender();if(!isG)bc()}
 const btn=w=>new Promise(r=>{want=w;res=r;armBtn();render()});
 function press(w){if(want===w&&res){const r=res;res=null;want='';clrT();render();r()}}
 const isDbl=d=>d[0]===d[1];
@@ -442,16 +441,16 @@ const save=()=>{try{localStorage.setItem('mcol-save',JSON.stringify({P,O,H,M,cur
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&isG&&!(HC&&HC.open))gLost()});
 function hostNet(p){p.on('connection',hostConn);let L=0;
  const rc=()=>{if(!p.disconnected||p.destroyed){L=0;return}try{p.reconnect()}catch(e){}setTimeout(rc,3000)};
- p.on('disconnected',()=>{if(!over||LU)netMsg('📡 Sin señal: reconectando…');if(!L){L=1;setTimeout(rc,1500)}});
+ p.on('disconnected',()=>{if(p!==PR||p.destroyed)return;if((LU||(!over&&P.some(x=>x.remote)))&&(!over||LU))netMsg('📡 Sin señal: reconectando…');if(!L){L=1;setTimeout(rc,1500)}});
  p.on('error',e=>{if(['network','server-error','socket-error','socket-closed'].includes(e.type)&&p.disconnected&&!L){L=1;setTimeout(rc,3000)}})}
 function openHost(code){return new Promise((ok,no)=>{const mk=n=>{RC=code||Math.random().toString(36).slice(2,6).padEnd(4,'x');const p=new Peer('mcol-'+RC);
-  p.on('open',()=>{if(!PR){PR=p;hostNet(p);ok()}else if(!over||LU){netMsg('✅ Señal recuperada');setTimeout(()=>netMsg(''),2500)}else netMsg('')});
+  p.on('open',()=>{if(!PR){PR=p;hostNet(p);ok()}else if(($('nb').textContent||'').indexOf('Sin señal')>-1){netMsg('✅ Señal recuperada');setTimeout(()=>netMsg(''),2500)}else netMsg('')});
   p.on('error',e=>{if(PR)return;if(e.type==='unavailable-id'&&n<8)setTimeout(()=>mk(n+1),code?3000:0);else no(e)})};
  mk(0);setTimeout(()=>{if(!PR)no(new Error('Tiempo agotado conectando con el servidor de salas'))},30000)})}
 async function lobby(){const st=$('st'),need=cfg.map((c,i)=>c.s===3?i:-1).filter(i=>i>=0);
  st.innerHTML='<h2>Creando sala…</h2>';
  await hostUp(st);
- await new Promise(done=>{LU=()=>{const n=need.filter(i=>CH_[i]!=null).length;st.innerHTML=`<h2>Sala en línea</h2><p>Tus amigos abren el juego, tocan “Unirme” y escriben este código:</p><div style="font-size:56px;font-weight:900;letter-spacing:8px">${RC.toUpperCase()}</div><p>Conectados: ${n} de ${need.length}</p>${need.map(i=>`<p>${EM[i]} ${cfg[i].n}: ${CH_[i]!=null?'✅ listo':'⏳ esperando…'}</p>`).join('')}<button id="cn" class="pri" style="flex:none;width:240px">${n<need.length?'Empezar (faltantes = bots)':'¡Empezar!'}</button>`;$('cn').onclick=done};LU()});
+ await new Promise(done=>{LU=()=>{const n=need.filter(i=>CH_[i]!=null).length;st.innerHTML=`<h2>Sala en línea</h2><p>Tus amigos abren el juego, tocan “Unirme” y escriben este código:</p><div style="font-size:56px;font-weight:900;letter-spacing:8px">${RC.toUpperCase()}</div><p>Conectados: ${n} de ${need.length}</p>${need.map(i=>`<p>${EM[i]} ${cfg[i].n}: ${CH_[i]!=null?'✅ listo':'⏳ esperando…'}</p>`).join('')}<button id="md2" style="flex:none;width:240px">${DURT()}</button><button id="cn" class="pri" style="flex:none;width:240px">${n<need.length?'Empezar (faltantes = bots)':'¡Empezar!'}</button>`;$('cn').onclick=done;$('md2').onclick=()=>{MODE=MODE===0?30:MODE===30?50:0;try{localStorage.setItem('mcMode',MODE)}catch(e){}LU()}};LU()});
  LU=null;need.forEach(i=>{if(CH_[i]==null)cfg[i].s=2})}
 function gTry(c,ui){let done=0;try{PR&&PR.destroy()}catch(e){}
  const fail=m=>{if(!done){done=1;ui(m)}};
@@ -521,7 +520,7 @@ function tvRender(){if(!TVM||isG||!P.length)return;const cp=P[cur];
 function ctlRender(){if(!isG||!TVM||!P[ME])return;const me=P[ME],my=cur===ME;
  $('ctl').innerHTML=`<div class="cm1" style="--c:${me.col}"><div class="cme">${me.e}</div><div><b>${esc(me.name)}</b><div class="cmo">$${me.cash}M</div></div></div><div class="cst${my?' my':''}">${me.out?'💥 Estás fuera de la partida':my?'🎯 ¡Es tu turno!'+(TL>0?' ⏱ '+TL+'s':''):'Turno de '+P[cur].e+' '+esc(P[cur].name)}</div>${LM?`<div class="crd">⚡ Modo rápido · ronda ${Math.min(RD+1,LM)}/${LM}</div>`:''}<div class="cdc">${DI[last[0]-1]}${DI[last[1]-1]}</div><div class="clg">${logs.slice(0,5).map(l=>`<div>${l}</div>`).join('')}</div>`}
 function whyNo(pi,i){const s=S[i];if(s.t!=='p')return 'Solo las ciudades llevan casas';if(!full(pi,i))return 'Necesitas todo el grupo de color';if(GR[s.g].some(j=>M[j]))return 'Hay propiedades hipotecadas en el grupo';if(H[i]>=5)return 'Ya tiene hotel';if(H[i]>Math.min(...GR[s.g].map(j=>H[j])))return 'Construye parejo en el grupo';return 'No te alcanza el dinero'}
-function act(pi,a,i){const p=P[pi];if(!p||p.out||!Number.isInteger(i)||i<0||i>39||O[i]!==pi)return;const s=S[i],un=Math.ceil(s.pr*.55);let msg='';
+function act(pi,a,i){const p=P[pi];if(!p||p.out||!Number.isInteger(i)||i<0||i>39||O[i]!==pi)return;if(cur!==pi||!want){if(CH_[p.id]!=null)tx(CH_[p.id],{t:'chat',s:'⚠️ Solo puedes hacerlo en tu turno'});return}const s=S[i],un=Math.ceil(s.pr*.55);let msg='';
  if(a==='b'){if(!canBuild(pi,i))msg=whyNo(pi,i);else{stat(pi,'hb');p.cash-=s.hc;H[i]++;sfx('house');say(`🏠 ${p.name} construyó en ${s.n}`)}}
  else if(a==='s'){if(!canSell(i))msg='No puedes vender ahí ahora';else{p.cash+=s.hc/2;H[i]--;say(`${p.name} vendió una casa en ${s.n}`)}}
  else if(a==='m'){if(M[i]){if(p.cash<un)msg='No te alcanza para deshipotecar';else{p.cash-=un;M[i]=0;say(`🔓 ${p.name} deshipotecó ${s.n}`)}}else if(H[i]||(s.g&&GR[s.g].some(j=>H[j])))msg='Primero vende las casas del grupo';else{M[i]=1;p.cash+=s.pr/2;say(`🔒 ${p.name} hipotecó ${s.n}`)}}
@@ -531,19 +530,20 @@ function fichaHtml(i){const s=S[i],o=O[i];let h=`<div class="pc"><div class="ph"
  if(s.t==='p')h+=`<table class="sm"><tr><th>Alquiler</th><th>$M</th></tr><tr><td>Base</td><td>${s.rn}</td></tr><tr><td>Grupo completo</td><td>${s.rn*2}</td></tr>${[1,2,3,4].map(n=>`<tr><td>${n} casa${n>1?'s':''}</td><td>${s.rn*MU[n]}</td></tr>`).join('')}<tr><td>Hotel</td><td>${s.rn*MU[5]}</td></tr></table><p>Casa u hotel: <b>$${s.hc}M</b> (vender: $${s.hc/2}M)</p>`;
  else h+=s.t==='r'?'<p>Alquiler 25 / 50 / 100 / 200 según cuántos transportes tenga.</p>':'<p>Alquiler: 4× los dados, o 10× con ambos servicios.</p>';
  return h+`<p>Estado: <b>${o<0?'sin dueño':P[o].e+' '+esc(P[o].name)}${M[i]?' · 🔒 hipotecada':''}${H[i]?' · '+(H[i]>4?'🏨 hotel':'🏠'.repeat(H[i])):''}</b></p></div>`}
-async function ficha(i){for(;;){const mine=O[i]===ME,s=S[i],un=Math.ceil(s.pr*.55),bt=[];
- if(mine){if(canBuild(ME,i))bt.push(['b',`🏠 Construir −$${s.hc}M`,'pri']);if(canSell(i))bt.push(['s',`Vender casa +$${s.hc/2}M`]);
+async function ficha(i){for(;;){const mine=O[i]===ME,my=isG&&cur===ME&&!!want,s=S[i],un=Math.ceil(s.pr*.55),bt=[],note=mine&&isG&&!my?'<p style="font-size:12px;opacity:.7;text-align:center">⏳ Podrás construir, vender o hipotecar en tu turno.</p>':'';
+ if(mine&&my){if(canBuild(ME,i))bt.push(['b',`🏠 Construir −$${s.hc}M`,'pri']);if(canSell(i))bt.push(['s',`Vender casa +$${s.hc/2}M`]);
   if(M[i]){if(P[ME].cash>=un)bt.push(['m',`🔓 Deshipotecar −$${un}M`])}else if(!H[i]&&!(s.g&&GR[s.g].some(j=>H[j])))bt.push(['m',`🔒 Hipotecar +$${s.pr/2}M`])}
  else if(O[i]>=0&&cur===ME&&want)bt.push(['t','🤝 Proponer intercambio']);
- bt.push(['x','Cerrar']);const r=await ask(fichaHtml(i),bt);if(r==='x')return;
+ bt.push(['x','Cerrar']);const r=await ask(fichaHtml(i)+note,bt);if(r==='x')return;
  if(r==='t'){gs({t:'tr',tk:O[i],i});return 'tr'}gs({t:'act',a:r,i});await sleep(450)}}
 async function propsUI(k){for(;;){const ids=S.map((s,i)=>i).filter(i=>O[i]===k);
  let h=`<h3 style="margin:0 0 8px">${k===ME?'🏠 Mis propiedades':P[k].e+' Propiedades de '+esc(P[k].name)} · $${P[k].cash}M</h3>`+(ids.length?'':'<p>Sin propiedades.</p>');
  ids.forEach(i=>{const s=S[i];h+=`<button data-i="p${i}" class="prow"><i class="dot" style="background:${s.g?COL[s.g]:'#888'}"></i><span>${s.e} ${s.n}${H[i]?' · '+(H[i]>4?'🏨':'🏠'.repeat(H[i])):''}${M[i]?' · 🔒':''}</span><small>$${s.pr}M</small></button>`});
  const r=await ask(h,[['x','Cerrar']]);if(r==='x')return;if(await ficha(+r.slice(1))==='tr')return 'tr'}}
-async function othersUI(){for(;;){const r=await ask('<h3 style="margin:0">👀 Otros jugadores</h3>',[...P.map((p,k)=>k).filter(k=>k!==ME&&!P[k].out).map(k=>[String(k),`${P[k].e} ${P[k].name} · $${P[k].cash}M · ${owned(k).length} prop.`]),['x','Cerrar']]);if(r==='x')return;if(await propsUI(+r)==='tr')return}}
+const meIdx=()=>isG?ME:(P[cur]&&!P[cur].bot&&!P[cur].remote?cur:P.findIndex(p=>!p.bot&&!p.remote&&!p.out));
+async function othersUI(){for(;;){const r=await ask('<h3 style="margin:0">👀 Otros jugadores</h3>',[...P.map((p,k)=>k).filter(k=>k!==meIdx()&&!P[k].out).map(k=>[String(k),`${P[k].e} ${P[k].name} · $${P[k].cash}M · ${owned(k).length} prop.`]),['x','Cerrar']]);if(r==='x')return;if(await propsUI(+r)==='tr')return}}
 async function cardsUI(){const v=c=>(c.m>0||c.g!=null||c.k||c.e||c.pg)?1:0,li=a=>a.map(c=>`<div style="padding:4px 0;font-size:13px">${v(c)?'🍀':'💀'} ${c.t}</div>`).join('');
- await ask(`<h3 style="margin:0">📜 Cartas</h3><p>Tus cartas «Sales libre de la cárcel»: <b>${P[ME]?P[ME].k||0:0}</b></p><p style="margin:8px 0 2px;font-weight:800">🎟️ Lotería</p>${li(CH)}<p style="margin:8px 0 2px;font-weight:800">🤝 Minga</p>${li(CC)}`,[['x','Cerrar']])}
+ await ask(`<h3 style="margin:0">📜 Cartas</h3><p>Tus cartas «Sales libre de la cárcel»: <b>${P[meIdx()]?P[meIdx()].k||0:0}</b></p><p style="margin:8px 0 2px;font-weight:800">🎟️ Lotería</p>${li(CH)}<p style="margin:8px 0 2px;font-weight:800">🤝 Minga</p>${li(CC)}`,[['x','Cerrar']])}
 async function tvStart(){TVM=1;camOn=false;document.body.classList.add('tv');cfg.forEach((c,i)=>{c.s=3;c.n='Jugador '+(i+1)});tvFit();
  try{await tvLobby()}catch(e){TVM=0;document.body.classList.remove('tv');return}
  start()}
@@ -568,13 +568,13 @@ const SFX={dice:()=>tone(200+Math.random()*300,.05,'square',.06),step:()=>tone(5
 const sfx=n=>{if(!snd||!SFX[n])return;const t=Date.now();if(lastS[n]&&t-lastS[n]<45)return;lastS[n]=t;try{SFX[n]()}catch(e){}};
 ['touchstart','touchend','pointerdown','click','keydown'].forEach(e=>document.addEventListener(e,unlock,{passive:true}));
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&AC&&AC.state!=='running')acx()});
-$('bz').onclick=()=>{camOn=!camOn;$('bz').style.opacity=camOn?1:.4;if(!camOn)camReset()};$('bq').onclick=chatUI;$('bo').onclick=()=>{if(isG&&TVM)othersUI()};$('bcr').onclick=cardsUI;$('bs').onclick=()=>{snd=!snd;if(snd)unlock();$('bs').textContent=snd?'🔊':'🔇'};
+$('bz').onclick=()=>{camOn=!camOn;$('bz').style.opacity=camOn?1:.4;if(!camOn)camReset()};$('bq').onclick=chatUI;$('bo').onclick=()=>othersUI();$('bcr').onclick=cardsUI;$('bs').onclick=()=>{snd=!snd;if(snd)unlock();$('bs').textContent=snd?'🔊':'🔇'};
 const gs=o=>emitC('g',o);$('br').onclick=()=>isG?gs({t:'p',w:'roll'}):press('roll');$('be').onclick=()=>isG?gs({t:'p',w:'end'}):press('end');
 $('bm').onclick=()=>{if(isG){if(TVM)propsUI(ME);else if(want&&cur===ME)gs({t:'m'})}else if(want&&!P[cur].bot&&!P[cur].remote){sess(cur,manage)}};
 $('bt').onclick=()=>{if(isG){if(want&&cur===ME)gs({t:'tr'})}else if(want&&!P[cur].bot&&!P[cur].remote){sess(cur,trade)}};
 $('bw').onclick=async()=>{const ok=isG?(want&&cur===ME):(want&&!P[cur].bot&&!P[cur].remote);if(!ok)return;if(await ask('<div class="pc"><h3>🏳️ ¿Rendirte?</h3><p>Perderás tus propiedades y saldrás de la partida.</p></div>',[['n','Cancelar'],['y','Rendirme','pri']])==='y'){if(isG)gs({t:'sur'});else surrender(cur)}};
 $('bd').onclick=e=>{const c=e.target.closest('.c');if(c&&$('md').style.display!=='flex')ask(pcard(+c.dataset.i),[['x','Cerrar','pri']])};
-const VER='v2.0.6 · 2026-12-06 · #ae2ccc';
+const VER='v2.0.9 · 2026-12-06 · #a4d946';
 $('ver').textContent='Paisanopoly '+VER;
 async function hostUp(st){try{if(typeof Peer==='undefined')throw new Error('No se pudo cargar PeerJS. Revisa tu internet.');if(!PR)await openHost()}
  catch(e){st.innerHTML=`<h2>No se pudo crear la sala</h2><p>${e.message||e.type||e}</p><button class="pri" onclick="location.reload()" style="flex:none;width:200px">Volver</button>`;throw e}}
@@ -592,7 +592,7 @@ const HLP=[
 async function helpUI(){for(;;){const r=await ask(`<h3 style="margin:0 0 8px">❓ Ayuda</h3><p style="margin:0 0 6px;font-size:13px;opacity:.7">Elige un tema:</p>${HLP.map((c,k)=>`<button data-i="h${k}" class="prow"><span style="font-size:22px;flex:none">${c[0]}</span><span>${c[1]}</span></button>`).join('')}`,[['x','Cerrar']]);if(r==='x')return;
  const c=HLP[+r.slice(1)],r2=await ask(`<h3 style="margin:0 0 8px">${c[0]} ${c[1]}</h3>${c[2].map(([t,x])=>`<p style="margin:8px 0"><b>${t}</b><br><span style="font-size:14px">${x}</span></p>`).join('')}`,[['b','◀ Temas'],['x','Cerrar']]);
  if(r2==='x')return}}
-function netReset(){const h=HC;HC=null;isG=false;GRC=0;seatOk=0;try{h&&h.close()}catch(e){}try{PR&&PR.destroy()}catch(e){}PR=null;CN={};CH_={};RR={};RDY={};TK={};LU=null}
+function netReset(){const h=HC;HC=null;isG=false;GRC=0;seatOk=0;try{h&&h.close()}catch(e){}try{PR&&PR.destroy()}catch(e){}PR=null;CN={};CH_={};RR={};RDY={};TK={};LU=null;netMsg('')}
 async function goHome(force){const st=$('st');if(st.style.display!=='none'&&st.querySelector('#go'))return;
  if(!force){const r=await ask(`<div class="pc"><h3>🏠 ¿Volver al inicio?</h3><p>${isG?'Saldrás de la partida.':P.length&&!over?'Se cerrará la partida para todos.':'Saldrás de esta pantalla.'}</p></div>`,[['n','Cancelar'],['y','Volver al inicio','pri']]);if(r!=='y')return}
  GEN++;over=true;clrT();netMsg('');want='';res=null;ASKR=null;$('md').style.display='none';$('bk').style.display='none';
@@ -603,6 +603,6 @@ async function goHome(force){const st=$('st');if(st.style.display!=='none'&&st.q
  sp.innerHTML=`<div class="spb b1"></div><div class="spb b2"></div><div class="spb b3"></div><div class="spc"><div class="spd">🎲</div><h1 class="spt">${L}</h1><div class="sps">¡La tierra es de quien la compra!</div><div class="spm">${E}</div><div class="spl"><i></i></div><small id="spx">${M[0]}</small><small class="spv">${VER}</small></div>`;
  const iv=setInterval(()=>{k=(k+1)%M.length;const x=$('spx');if(x)x.textContent=M[k]},650),end=()=>{clearInterval(iv);sp.classList.add('out');setTimeout(()=>sp.remove(),600)};sp.onclick=end;setTimeout(end,3400)})();
 $('hb').onclick=helpUI;$('hm').onclick=()=>goHome();
-setInterval(()=>{const st=$('st');$('hm').style.display=st.style.display!=='none'&&st.querySelector('#go')?'none':'flex'},400);
+setInterval(()=>{if($('nb').style.display!=='none'&&!isG&&!PR)netMsg('');const st=$('st');$('hm').style.display=st.style.display!=='none'&&st.querySelector('#go')?'none':'flex'},400);
 setup();
 </script></body></html>
