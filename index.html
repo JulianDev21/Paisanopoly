@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>PAISANOPOLY</title><meta name="apple-mobile-web-app-title" content="Paisanopoly"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#fcd116"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='32' fill='%23fcd116'/><rect y='32' width='64' height='16' fill='%23003893'/><rect y='48' width='64' height='16' fill='%23ce1126'/><circle cx='32' cy='32' r='21' fill='%23fffdf6'/><path d='M32 15 15 30h5v15h9v-9h6v9h9V30h5z' fill='%23ce1126'/></svg>">
+<title>PAISANOPOLY</title><meta name="apple-mobile-web-app-title" content="Paisanopoly"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#fcd116"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <style>
 :root{--bg:#fff3cf;--fg:#1d1a14;--card:#fffdf6;--cell:#fdf3d0;--line:#c9b878;--mid:#ffe9a8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1626;--fg:#f3ecd8;--card:#1a2540;--cell:#22304f;--line:#44577f;--mid:#16213a;color-scheme:dark}}
@@ -574,7 +574,7 @@ $('bm').onclick=()=>{if(isG){if(TVM)propsUI(ME);else if(want&&cur===ME)gs({t:'m'
 $('bt').onclick=()=>{if(isG){if(want&&cur===ME)gs({t:'tr'})}else if(want&&!P[cur].bot&&!P[cur].remote){sess(cur,trade)}};
 $('bw').onclick=async()=>{const ok=isG?(want&&cur===ME):(want&&!P[cur].bot&&!P[cur].remote);if(!ok)return;if(await ask('<div class="pc"><h3>🏳️ ¿Rendirte?</h3><p>Perderás tus propiedades y saldrás de la partida.</p></div>',[['n','Cancelar'],['y','Rendirme','pri']])==='y'){if(isG)gs({t:'sur'});else surrender(cur)}};
 $('bd').onclick=e=>{const c=e.target.closest('.c');if(c&&$('md').style.display!=='flex')ask(pcard(+c.dataset.i),[['x','Cerrar','pri']])};
-const VER='v2.0.9 · 2026-12-06 · #a4d946';
+const VER='v2.0.10 · 2026-12-10 · #e72ec8';
 $('ver').textContent='Paisanopoly '+VER;
 async function hostUp(st){try{if(typeof Peer==='undefined')throw new Error('No se pudo cargar PeerJS. Revisa tu internet.');if(!PR)await openHost()}
  catch(e){st.innerHTML=`<h2>No se pudo crear la sala</h2><p>${e.message||e.type||e}</p><button class="pri" onclick="location.reload()" style="flex:none;width:200px">Volver</button>`;throw e}}
