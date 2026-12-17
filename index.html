@@ -334,7 +334,52 @@ body:not(.tv):not(.ctl) #app:has(.in3) .bar button{font-size:13px}
 #vpw:not(.in3) #dimension{justify-content:center}
 #vpw{min-width:0}
 #tools3 button:focus-visible,.selector button:focus-visible{outline:2px solid #ffd06b}
-</style></head><body>
+</style></head><body><style>
+#ppIntro{border:0;margin:0;padding:0;position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;background:radial-gradient(ellipse at 50% 40%,#125952,#073e42 65%);color:#fff5d7;overflow:hidden;text-align:center;transition:opacity .38s}
+#ppIntro::backdrop{background:transparent}
+#ppIntro[open]{display:grid;place-items:center}
+#ppIntro:before{content:"";position:absolute;bottom:0;width:min(100%,1100px);height:51%;background:var(--art) center 65%/cover no-repeat;mask-image:linear-gradient(transparent,#000 52%);animation:ppPan 3.4s ease-out both}
+@media(min-width:900px){#ppIntro:before{mask-image:linear-gradient(transparent,#000 60%),linear-gradient(90deg,transparent,black 17% 83%,transparent);mask-composite:intersect}}
+#ppIntro section{position:relative;align-self:center;transform:translateY(-16vh);width:100%}
+#ppIntro strong{display:block;font:700 min(14vw,104px)/1.35 PF,Georgia,serif;letter-spacing:-.055em;text-shadow:0 5px #012e30;animation:ppRise .7s ease-out}
+#ppIntro .origin{font-size:clamp(9px,2.6vw,13px);letter-spacing:3px}
+#ppIntro footer{width:min(73vw,360px);margin:clamp(20px,5vh,48px) auto 0;font-size:14px;font-weight:600}
+#ppIntro aside{display:flex;justify-content:space-between;margin-bottom:11px}
+#ppIntro output{color:#ffd178;font-variant-numeric:tabular-nums}
+#ppIntro progress{display:block;width:100%;height:7px;border:0;appearance:none;border-radius:8px;background:#032e32;overflow:hidden}
+#ppIntro progress::-webkit-progress-bar{background:#032e32}
+#ppIntro progress::-webkit-progress-value{background:linear-gradient(90deg,#ee9e39,#ffdf87);border-radius:8px}
+#ppIntro progress::-moz-progress-bar{background:#ffcf77}
+#ppIntro button{position:absolute;right:16px;top:calc(14px + env(safe-area-inset-top));padding:9px 16px;background:#073e42;color:#fff5d7;border:1px solid #fff5d750;border-radius:30px;font:600 13px system-ui;box-shadow:none}
+@keyframes ppRise{from{opacity:0;transform:translateY(15px)}}
+@keyframes ppPan{from{transform:scale(1.06)}}
+@media(max-height:520px){#ppIntro section{transform:translateY(-6vh)}#ppIntro strong{font-size:15vh}#ppIntro:before{height:32%}#ppIntro footer{margin-top:10px}}
+@media(prefers-reduced-motion:reduce){#ppIntro,#ppIntro:before,#ppIntro strong{animation:none;transition:none}}
+</style>
+<dialog id="ppIntro" aria-label="Bienvenida a Paisanopoly">
+<section><div class="origin">Edición cafetera</div><strong>Paisanopoly</strong>
+<footer><aside><span>Cargando tablero…</span><output aria-live="off">0 %</output></aside><progress aria-label="Preparando el juego" max="100" value="0"></progress></footer></section>
+<button type="button">Saltar ›</button></dialog>
+<script>
+(()=>{
+ const d=document.getElementById('ppIntro'),bar=d.querySelector('progress'),msg=d.querySelector('span'),num=d.querySelector('output');
+ if(!d.showModal){d.remove();return}
+ d.showModal();
+ const start=performance.now(),duration=matchMedia('(prefers-reduced-motion: reduce)').matches?500:2650;
+ function finish(){d.close();d.remove()}
+ d.querySelector('button').onclick=finish;
+ d.oncancel=finish;
+ function tick(now){
+ if(!d.open)return;
+ const t=Math.min(1,Math.max(0,(now-start)/duration)),v=Math.floor(100*(1-(1-t)**1.35));
+ if(bar.value!==v){bar.value=v;num.textContent=v+' %';msg.textContent=v===100?'¡Todo listo!':v>=72?'Mezclando las cartas…':v>=38?'Preparando las fichas…':'Cargando tablero…'}
+ if(t<1)requestAnimationFrame(tick);
+ else setTimeout(()=>{d.style.opacity=0;setTimeout(finish,duration===500?0:390)},230)
+ }
+ requestAnimationFrame(tick)
+})();
+</script>
+
 <div id="app"><div class="mast">Paisanopoly</div><div id="pl"></div><div id="vpw"><div id="dimension"><div class="selector"><button id="two">2D</button><button id="three">3D</button></div><div id="tools3"><button id="left3" aria-label="Girar a la izquierda">↶</button><button id="right3" aria-label="Girar a la derecha">↷</button><button id="minus3" aria-label="Alejar">−</button><button id="reset3" title="Restablecer cámara" aria-label="Restablecer cámara">◎</button><button id="plus3" aria-label="Acercar">+</button><button id="info3" aria-label="Cómo usar el tablero 3D">ⓘ</button></div></div><div id="vp"><div id="bd"></div><canvas id="suelo" hidden></canvas><canvas id="mesa" aria-label="Tablero 3D. Arrastra para girar y toca una casilla para consultar su ficha."></canvas><div id="cam"></div><div id="cm"></div></div><button id="status3" aria-label="Ver últimos movimientos"><strong id="turn3"></strong><span id="log3"></span></button></div><div id="ctl"></div>
 <div class="bar"><button id="br" class="pri" disabled>Tirar dados</button><button id="bm" disabled>Propiedades</button><button id="be" disabled>Terminar</button></div><div class="bar"><button id="bt" disabled>Intercambiar</button><button id="bw" disabled>Rendirse</button><button id="bz" aria-label="Activar o desactivar acercamiento" style="flex:none;width:52px;padding:13px 0">🎥</button><button id="bs" aria-label="Activar o desactivar sonido" style="flex:none;width:52px;padding:13px 0">🔊</button></div><div class="bar"><button id="bq" disabled>Mensajes y emojis</button></div><div class="bar ctlonly"><button id="bo" disabled>👀 Otros jugadores</button><button id="bcr" disabled>📜 Cartas</button></div><div class="bar ctlonly" id="bvwr"><button id="bvw">🗺️ Ver tablero</button></div><div id="tvp"></div></div>
 <div id="md"></div><div id="bk"></div><div id="nb"></div><div id="tb"></div>
